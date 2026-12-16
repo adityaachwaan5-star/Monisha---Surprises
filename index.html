@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monisha's Little Universe 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;color:white;text-align:center;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#180d30,#57245e,#a34283);background-size:300% 300%;animation:bg 10s infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+section{padding:65px 18px;min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font:70px 'Dancing Script';color:#ffb7e9;text-shadow:0 0 20px #ff49cb}
+h2{color:#ffc3eb}
+p{line-height:1.8;max-width:500px;color:#ffe5f5}
+.card{background:#ffffff15;border:1px solid #ffffff40;border-radius:25px;padding:25px;margin:12px auto;width:min(92%,480px);backdrop-filter:blur(10px)}
+button{background:linear-gradient(100deg,#ff55b8,#a65bff);color:white;border:0;border-radius:30px;padding:14px 22px;margin:10px;cursor:pointer;font-weight:bold}
+.gift{font-size:55px;cursor:pointer;margin:12px}
+.result{min-height:60px;color:#ffc5ef;margin-top:15px}
+#garden{font-size:30px;min-height:60px}
+</style>
+</head>
+<body>
+
+<section>
+<div style="font-size:65px">🦋🌙</div>
+<h1>Hey Monisha!</h1>
+<h2>Welcome to your little universe 💗</h2>
+<p>A tiny world full of surprises, happiness and beautiful things. Today, you're the main character!</p>
+<button onclick="go('gifts')">START MY ADVENTURE ✨</button>
+</section>
+
+<section id="gifts">
+<h2>🎁 Mystery Gift Room</h2>
+<p>Three gifts. Three unexpected surprises!</p>
+<div class="card">
+<span class="gift" onclick="gift(0)">🎁</span>
+<span class="gift" onclick="gift(1)">🎀</span>
+<span class="gift" onclick="gift(2)">💝</span>
+<div class="result" id="giftresult">Choose your gift!</div>
+</div>
+<button onclick="go('queen')">NEXT SURPRISE →</button>
+</section>
+
+<section id="queen">
+<div class="card">
+<div style="font-size:65px">👑</div>
+<h2>Queen of the Day</h2>
+<p>Royal title loading...</p>
+<button onclick="show('queenresult','👑 Her Majesty Monisha! Queen of good vibes and beautiful dreams!')">REVEAL MY TITLE</button>
+<div class="result" id="queenresult"></div>
+</div>
+<button onclick="go('happy')">NEXT →</button>
+</section>
+
+<section id="happy">
+<div class="card">
+<div style="font-size:60px">🌈</div>
+<h2>Happiness Machine</h2>
+<p>Need a little smile? Press below!</p>
+<button onclick="smile()">MAKE ME SMILE 😂</button>
+<div class="result" id="smile"></div>
+</div>
+<button onclick="go('quiz')">NEXT →</button>
+</section>
+
+<section id="quiz">
+<div class="card">
+<div style="font-size:60px">🧠</div>
+<h2>Little Personality Quiz</h2>
+<p>Choose your perfect day!</p>
+<button onclick="answer('Adventure')">Adventure 🌍</button>
+<button onclick="answer('Laughter')">Endless laughter 😂</button>
+<button onclick="answer('Peace')">Peaceful day 🌷</button>
+<div class="result" id="answer"></div>
+</div>
+<button onclick="go('garden')">NEXT →</button>
+</section>
+
+<section id="garden">
+<div class="card">
+<div style="font-size:60px">🌸</div>
+<h2>Magical Flower Garden</h2>
+<p>Grow your own little garden!</p>
+<button onclick="plant()">PLANT A FLOWER 🌱</button>
+<div id="flowers"></div>
+</div>
+<button onclick="go('letter')">NEXT →</button>
+</section>
+
+<section id="letter">
+<div class="card">
+<div style="font-size:60px">💌</div>
+<h2>A Little Letter</h2>
+<p>Dear Monisha,<br><br>
+I hope you always have a reason to smile.
+May your dreams become reality, your days
+be full of laughter, and your future be
+brighter than all the stars in the sky.<br><br>
+Never underestimate yourself. You are
+wonderful in your own unique way.<br><br>
+Keep shining! 🌷</p>
+<button onclick="go('final')">FINAL SURPRISE →</button>
+</div>
+</section>
+
+<section id="final">
+<div style="font-size:80px">🎆🦋💗</div>
+<h1>Stay Magical!</h1>
+<div class="card">
+<h2>One last reminder...</h2>
+<p>You deserve beautiful memories, genuine smiles,
+wonderful adventures and every bit of happiness
+life has to offer.</p>
+<h2>Keep shining, Monisha! ✨</h2>
+<button onclick="celebrate()">UNLOCK THE MAGIC 🎉</button>
+<div class="result" id="finalresult"></div>
+</div>
+</section>
+
+<script>
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function show(id,msg){
+ document.getElementById(id).innerText=msg;
+}
+let gifts=[
+"🌈 May your life be full of colours and adventures!",
+"💗 A reminder that you deserve genuine happiness!",
+"🌷 Keep growing beautifully at your own pace!"
+];
+function gift(n){show('giftresult',gifts[n]);celebrate();}
+let jokes=[
+"Breaking news: Monisha is officially awesome! 📰",
+"Your smile has unlimited happiness subscription! 😂",
+"Sending a little sunshine directly to your screen! ☀️",
+"Reminder: You are someone's favourite notification! 💌"
+];
+function smile(){
+ show('smile',jokes[Math.floor(Math.random()*jokes.length)]);
+}
+function answer(a){
+ show('answer','Excellent choice! Your '+a+' energy is unmatched! 💗');
+}
+let count=0;
+function plant(){
+ count++;
+ document.getElementById('flowers').innerHTML=
+ '🌷'.repeat(count)+'🌸'.repeat(Math.floor(count/2));
+}
+function celebrate(){
+ show('finalresult','🎉 YOU ARE AMAZING, MONISHA! 💗🦋🌸✨');
+ for(let i=0;i<25;i++){
+  let e=document.createElement('span');
+  e.innerText=['💗','⭐','🌸','🦋'][Math.floor(Math.random()*4)];
+  e.style.cssText='position:fixed;top:-30px;left:'+Math.random()*100+'vw;font-size:25px;pointer-events:none;transition:transform 3s,opacity 3s';
+  document.body.appendChild(e);
+  setTimeout(()=>{e.style.transform='translateY(110vh) rotate(400deg)';e.style.opacity=0},50);
+  setTimeout(()=>e.remove(),3100);
+ }
+}
+</script>
+</body>
+</html>
+
